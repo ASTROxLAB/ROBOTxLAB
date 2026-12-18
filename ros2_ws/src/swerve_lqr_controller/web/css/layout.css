@@ -1,0 +1,1119 @@
+/* ============================================================================
+ * Module: css/layout.css
+ * Purpose: Unified Group-by-Group Card Architecture across all decks & views:
+ *          Consistent .group-card containers (numbered 01..04 group headers,
+ *          1px hairlines, logical domain grouping), View 1 3-column Mission
+ *          Control Cockpit, SE(2) state matrix, 4-pod table, and diagnostics.
+ * ============================================================================ */
+
+/* ==================== VIEW 1: 3-COLUMN ENGINEERING COCKPIT ==================== */
+.workspace {
+  flex: 1;
+  min-height: 0;
+  padding: 8px 10px;
+  display: grid;
+  grid-template-columns: minmax(360px, 1.08fr) minmax(340px, 0.96fr) minmax(
+      340px,
+      0.96fr
+    );
+  gap: 8px;
+  overflow: hidden;
+}
+
+/* Top-Level Deck Container */
+.panel,
+.deck-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.panel-header {
+  height: 32px;
+  padding: 0 10px;
+  background: #121720;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.panel-title .ico {
+  color: var(--accent-cyan);
+}
+
+.panel-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.panel-link-btn {
+  height: 21px;
+  padding: 0 7px;
+  border-radius: var(--radius-tag);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background 0.14s ease,
+    color 0.14s ease,
+    border-color 0.14s ease;
+}
+.panel-link-btn:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--accent-cyan-border);
+  color: var(--accent-cyan);
+}
+
+.panel-body {
+  flex: 1;
+  min-height: 0;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.panel-body-scroll {
+  overflow-y: auto;
+}
+
+/* ==================== UNIFIED GROUP-CARD ARCHITECTURE ==================== */
+.group-card {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-ctrl);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.group-card-grow {
+  flex: 1;
+  min-height: 0;
+}
+
+.group-card-head {
+  height: 25px;
+  padding: 0 9px;
+  background: rgba(255, 255, 255, 0.024);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.group-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.group-idx {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+.group-badge {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.group-card-body {
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-height: 0;
+}
+
+.group-card-grow > .group-card-body {
+  flex: 1;
+}
+
+.group-card-body-flush {
+  padding: 0;
+  gap: 0;
+}
+
+.sub-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.inner-divider {
+  height: 1px;
+  background: var(--border-subtle);
+  flex-shrink: 0;
+}
+
+/* ==================== DECK 1: COMMAND & MISSION GROUPS ==================== */
+
+/* Primary Engage / Pause Transport Button */
+.engage-action-btn {
+  height: 34px;
+  width: 100%;
+  border-radius: var(--radius-ctrl);
+  border: 1px solid var(--accent-emerald-border);
+  background: rgba(16, 185, 129, 0.17);
+  color: #ecfdf5;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease;
+  flex-shrink: 0;
+}
+.engage-action-btn:hover:not(:disabled) {
+  background: rgba(16, 185, 129, 0.27);
+  border-color: var(--accent-emerald);
+}
+.engage-action-btn .btn-main-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.engage-action-btn.state-pause {
+  background: rgba(245, 158, 11, 0.17);
+  border-color: var(--accent-amber-border);
+  color: #fef3c7;
+}
+.engage-action-btn.state-pause:hover:not(:disabled) {
+  background: rgba(245, 158, 11, 0.27);
+  border-color: var(--accent-amber);
+}
+
+.engage-action-btn.state-offline,
+.engage-action-btn:disabled {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.kbd-hint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* 5-Action Safety & Tactical Strip */
+.ops-strip-5 {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 1fr 1fr 1.05fr;
+  gap: 4px;
+}
+
+.ops-btn {
+  height: 28px;
+  padding: 0 4px;
+  border-radius: var(--radius-ctrl);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease;
+}
+.ops-btn:hover:not(:disabled) {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-hover);
+}
+.ops-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ops-btn-stop {
+  background: var(--accent-red-dim);
+  border-color: var(--accent-red-border);
+  color: #fecaca;
+}
+.ops-btn-stop:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.28);
+  border-color: var(--accent-red);
+  color: #ffffff;
+}
+
+.ops-btn-step {
+  color: var(--accent-cyan);
+  border-color: rgba(56, 189, 248, 0.3);
+}
+.ops-btn-step:hover:not(:disabled) {
+  background: var(--accent-cyan-dim);
+  border-color: var(--accent-cyan);
+}
+
+.ops-btn-perturb {
+  color: #fda4af;
+  border-color: rgba(244, 63, 94, 0.32);
+}
+.ops-btn-perturb:hover:not(:disabled) {
+  background: rgba(244, 63, 94, 0.16);
+  border-color: #fb7185;
+}
+
+.ops-btn-xlock {
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.34);
+}
+.ops-btn-xlock:hover:not(:disabled) {
+  background: var(--accent-amber-dim);
+  border-color: var(--accent-amber);
+}
+.ops-btn-xlock.active-xlock {
+  background: var(--accent-amber);
+  border-color: #fde68a;
+  color: #090c10;
+}
+
+/* Segmented Controls & Matrices */
+.seg-group-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.seg-group-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.preset-matrix {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.seg-btn {
+  height: 27px;
+  padding: 0 6px;
+  border-radius: var(--radius-ctrl);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease;
+}
+.seg-btn:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+.seg-btn.active-sim {
+  background: var(--accent-cyan-dim);
+  border-color: var(--accent-cyan-border);
+  color: var(--accent-cyan);
+  font-weight: 700;
+}
+.seg-btn.active-task {
+  background: var(--accent-emerald-dim);
+  border-color: var(--accent-emerald-border);
+  color: #a7f3d0;
+  font-weight: 700;
+}
+.seg-btn.active-sub {
+  background: var(--accent-cyan-dim);
+  border-color: var(--accent-cyan-border);
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.preset-custom-btn {
+  grid-column: span 2;
+}
+
+/* Compact Mode Cards inside Group 01 */
+.mode-card {
+  height: 40px;
+  padding: 4px 8px;
+  border-radius: var(--radius-ctrl);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  text-align: left;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease;
+}
+.mode-card:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-hover);
+}
+.mode-card-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+.mode-card-sub {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mode-card.active-auto {
+  background: var(--accent-cyan-dim);
+  border-color: var(--accent-cyan-border);
+}
+.mode-card.active-auto .mode-card-title {
+  color: var(--accent-cyan);
+}
+.mode-card.active-manual {
+  background: var(--accent-violet-dim);
+  border-color: var(--accent-violet-border);
+}
+.mode-card.active-manual .mode-card-title {
+  color: var(--accent-violet);
+}
+
+/* Clean Full-Width Inline Toggle Switch Row inside Group Cards */
+.inline-toggle-row {
+  height: 30px;
+  width: 100%;
+  padding: 0 8px;
+  border-radius: var(--radius-ctrl);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease;
+}
+.inline-toggle-row:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-hover);
+}
+.inline-toggle-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+.opt-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.opt-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px;
+  border-radius: var(--radius-tag);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+.toggle-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.toggle-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-dim);
+}
+.toggle-pill.active {
+  background: var(--accent-emerald-dim);
+  border-color: var(--accent-emerald-border);
+}
+.toggle-pill.active .toggle-text {
+  color: var(--accent-emerald);
+}
+.toggle-pill.active .toggle-dot {
+  background: var(--accent-emerald);
+}
+
+/* Velocity Regulator Controls inside Group 03 */
+.speed-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.speed-stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.speed-step-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-tag);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease;
+}
+.speed-step-btn:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--accent-cyan-border);
+  color: var(--accent-cyan);
+}
+
+.speed-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.speed-main {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+.speed-unit {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.speed-presets-group {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.speed-preset-btn {
+  height: 24px;
+  border-radius: var(--radius-tag);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease;
+}
+.speed-preset-btn:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+.speed-preset-btn.active-speed {
+  background: var(--accent-cyan-dim);
+  border-color: var(--accent-cyan-border);
+  color: var(--accent-cyan);
+  font-weight: 700;
+}
+
+/* Controller Pipeline Flags inside Group 04 */
+.pipeline-flags {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.flag-chip {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 3px;
+  border-radius: var(--radius-tag);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.flag-chip.on {
+  background: var(--accent-emerald-dim);
+  border-color: var(--accent-emerald-border);
+  color: var(--accent-emerald);
+}
+
+.shortcuts-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  padding-top: 5px;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+.shortcuts-row strong {
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+/* ==================== DECK 2: SE(2) STATE & 4-POD KINEMATICS ==================== */
+
+.metric-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.telem-cell {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-tag);
+  padding: 5px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.telem-cell-k {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.telem-cell-unit {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-dim);
+  text-transform: none;
+}
+
+.telem-cell-v {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+.telem-cell-v.cyan {
+  color: var(--accent-cyan);
+}
+.telem-cell-v.emerald,
+.telem-cell-v.nv-green {
+  color: var(--accent-emerald);
+}
+.telem-cell-v.amber {
+  color: var(--accent-amber);
+}
+.telem-cell-v.violet,
+.telem-cell-v.purple {
+  color: var(--accent-violet);
+}
+
+/* Embedded Live 4-Pod Swerve Viewport inside Group 02 */
+.mission-canvas-frame {
+  flex: 1;
+  min-height: 170px;
+  position: relative;
+  background: var(--bg-inset);
+  overflow: hidden;
+}
+
+#mission-swerve-canvas,
+#mission-rviz-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.inline-viz-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-tag);
+  padding: 1px;
+  gap: 1px;
+}
+
+.viz-switch-btn {
+  height: 17px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.viz-switch-btn:hover {
+  color: var(--text-primary);
+}
+.viz-switch-btn.active {
+  background: var(--accent-cyan-dim);
+  color: var(--accent-cyan);
+}
+
+.mission-rviz-bar {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  z-index: 3;
+}
+
+.mini-cam-btn {
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-tag);
+  border: 1px solid var(--border-strong);
+  background: rgba(11, 15, 21, 0.86);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mini-cam-btn:hover {
+  border-color: var(--accent-cyan-border);
+  color: var(--accent-cyan);
+}
+.mini-cam-btn.active {
+  background: var(--accent-cyan-dim);
+  border-color: var(--accent-cyan-border);
+  color: var(--accent-cyan);
+}
+
+/* Live 4-Module Kinematics Table inside Group 03 */
+.pod-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+
+.pod-table th {
+  text-align: left;
+  padding: 4.5px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.015);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.pod-table th.num,
+.pod-table td.num {
+  text-align: right;
+}
+
+.pod-table td {
+  padding: 4px 8px;
+  color: var(--text-primary);
+  border-bottom: 1px solid rgba(30, 38, 51, 0.65);
+  white-space: nowrap;
+}
+.pod-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.pod-id-pill {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: var(--radius-tag);
+  font-weight: 700;
+  font-size: 10.5px;
+  color: var(--accent-cyan);
+  background: var(--accent-cyan-dim);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.pod-state-badge {
+  display: inline-block;
+  min-width: 34px;
+  text-align: center;
+  padding: 0 4px;
+  border-radius: var(--radius-tag);
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--accent-emerald-dim);
+  color: var(--accent-emerald);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+.pod-state-badge.rev {
+  background: rgba(244, 63, 94, 0.14);
+  color: #fda4af;
+  border-color: rgba(244, 63, 94, 0.38);
+}
+.pod-state-badge.sat,
+.pod-state-badge.lock {
+  background: var(--accent-amber-dim);
+  color: var(--accent-amber);
+  border-color: var(--accent-amber-border);
+}
+
+/* ==================== DECK 3: TRACKING, TRACES, DARE & HEALTH ==================== */
+
+.progress-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.progress-head,
+.progress-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+  transition: width 0.08s linear;
+}
+
+/* Stacked Live Mini Oscilloscopes inside Group 02 */
+.mini-charts-stack {
+  flex: 1;
+  min-height: 144px;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 6px;
+}
+
+.mini-chart-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: block;
+  border-radius: var(--radius-tag);
+  cursor: crosshair;
+}
+
+/* Structured Key-Value Diagnostics Tables inside Group Cards */
+.diag-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+.diag-table td {
+  padding: 2.5px 0;
+  border-bottom: 1px solid rgba(30, 38, 51, 0.55);
+}
+.diag-table tr:last-child td {
+  border-bottom: none;
+}
+.diag-table td.k {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.diag-table td.v {
+  text-align: right;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.budget-bar-bg {
+  width: 100%;
+  height: 4px;
+  background: var(--bg-surface);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.budget-bar-fill {
+  height: 100%;
+  width: 4%;
+  background: var(--accent-emerald);
+  transition: width 0.15s ease;
+}
+
+.diag-ok {
+  color: var(--accent-emerald) !important;
+}
+.diag-wait {
+  color: var(--text-muted) !important;
+}
+.diag-warn {
+  color: var(--accent-amber) !important;
+}
+.diag-error {
+  color: var(--accent-red) !important;
+}
+
+/* ==================== RESPONSIVE BREAKPOINTS (VIEW 1) ==================== */
+@media (min-height: 940px) {
+  .panel-body {
+    padding: 10px;
+    gap: 10px;
+  }
+  .group-card-head {
+    height: 27px;
+  }
+  .group-card-body {
+    padding: 10px 11px;
+    gap: 9px;
+  }
+  .seg-btn {
+    height: 30px;
+  }
+  .ops-btn {
+    height: 30px;
+  }
+  .inline-toggle-row {
+    height: 33px;
+  }
+}
+
+@media (max-height: 780px) and (min-height: 621px) {
+  .system-log-under {
+    height: 86px;
+  }
+  .workspace {
+    padding: 6px 10px;
+  }
+  .panel-body {
+    padding: 6px;
+    gap: 5px;
+  }
+  .group-card-head {
+    height: 21px;
+  }
+  .group-card-body {
+    padding: 5px 7px;
+    gap: 4px;
+  }
+  .engage-action-btn {
+    height: 30px;
+  }
+  .ops-btn {
+    height: 25px;
+  }
+  .mode-card {
+    height: 34px;
+  }
+  .seg-btn {
+    height: 24px;
+    font-size: 11px;
+  }
+  .inline-toggle-row {
+    height: 25px;
+  }
+  .speed-preset-btn {
+    height: 21px;
+  }
+  .telem-cell {
+    padding: 3px 6px;
+  }
+  .telem-cell-v {
+    font-size: 13px;
+  }
+  .progress-block {
+    gap: 3px;
+  }
+  .mini-charts-stack {
+    min-height: 0;
+    gap: 4px;
+  }
+  .diag-table td {
+    padding: 1.5px 0;
+  }
+  .pod-table td {
+    padding: 2.5px 8px;
+  }
+  .shortcuts-row {
+    display: none;
+  }
+}
+
+@media (max-width: 1200px) {
+  .workspace {
+    grid-template-columns: minmax(310px, 1.06fr) minmax(290px, 0.97fr) minmax(
+        290px,
+        0.97fr
+      );
+  }
+  .telem-cell-v {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 960px), (max-height: 620px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    overflow: visible;
+    flex: none;
+  }
+  .panel {
+    overflow: visible;
+  }
+  .mission-canvas-frame {
+    min-height: 260px;
+  }
+  .mini-charts-stack {
+    min-height: 220px;
+  }
+}

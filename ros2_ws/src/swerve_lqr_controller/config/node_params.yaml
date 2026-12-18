@@ -1,0 +1,61 @@
+swerve_lqr_controller:
+  ros__parameters:
+    control_rate_hz: 50.0
+    wheelbase: 0.600
+    trackwidth: 0.600
+    max_wheel_speed: 4.200
+    max_omega: 4.000
+    max_alpha: 8.000
+    max_jerk: 5.500
+    v_max: 2.400
+    a_acc: 1.500
+    a_dec: 1.800
+    a_lat: 1.600
+    profile: "scurve"
+    heading_mode: "tangent"
+    run_mode: "single"
+    zero_overshoot: true
+    use_feedforward: true
+    q_pos: 18.000
+    q_vel: 4.000
+    r_acc: 1.000
+    q_yaw: 12.000
+    q_omega: 2.600
+    azimuth_optimization: true
+    cosine_scaling: true
+    desaturate_and_discretize: true
+    goal_pos_tolerance: 0.040
+    goal_vel_tolerance: 0.050
+    prediction_horizon_s: 1.600
+    odom_frame: "odom"
+
+swerve_sim_node:
+  ros__parameters:
+    sim_rate_hz: 50.0
+    wheelbase: 0.600
+    trackwidth: 0.600
+    wheel_radius: 0.080
+    module_slew_rate: 14.0
+    module_accel_lim: 9.0
+    preset: "scurve"
+    run_mode: "single"
+    heading_mode: "tangent"
+    v_max: 2.400
+    a_acc: 1.500
+    a_dec: 1.800
+    a_lat: 1.600
+    profile: "scurve"
+    odom_frame: "odom"
+    base_frame: "base_link"
+    device_profile: "auto"
+    marker_stride: 2
+    drive_gain: 1.000
+    odom_pos_noise_std: 0.000
+    odom_vel_noise_std: 0.000
+    odom_yaw_noise_std: 0.000
+    cmd_latency_ticks: 0
+    perturb_lat_m: 0.450
+    perturb_yaw_deg: 25.0
+    manual_override: false
+    exit_on_goal: false
+    start_paused: false

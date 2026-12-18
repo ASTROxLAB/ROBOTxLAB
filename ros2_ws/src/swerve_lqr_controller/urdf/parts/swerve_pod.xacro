@@ -1,0 +1,178 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ========================================================================= -->
+  <!-- Module: urdf/parts/swerve_pod.xacro                                       -->
+  <!-- Purpose: Reusable 4WIS/4WID coaxial swerve pod macro generating each      -->
+  <!--          corner's azimuth steering turret (${prefix}_steer) and spoked    -->
+  <!--          spinning drive wheel (${prefix}_wheel) plus Gazebo friction.     -->
+  <!-- ========================================================================= -->
+
+  <xacro:macro name="swerve_pod" params="prefix lx ly">
+
+    <!-- Steering knuckle / billet C-yoke rotating around Z -->
+    <link name="${prefix}_steer_link">
+      <!-- Upper coaxial turret hub -->
+      <visual>
+        <origin xyz="0 0 0.024" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.052" length="0.048"/>
+        </geometry>
+        <material name="chassis_frame"/>
+      </visual>
+      <!-- Cyan anodized main azimuth slewing bearing ring -->
+      <visual>
+        <origin xyz="0 0 0.004" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.057" length="0.012"/>
+        </geometry>
+        <material name="cyan_accent"/>
+      </visual>
+      <!-- CNC aluminum fork crown -->
+      <visual>
+        <origin xyz="0 0 -0.009" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.068 ${wheel_w + 0.042} 0.018"/>
+        </geometry>
+        <material name="aluminum"/>
+      </visual>
+      <!-- Left & right billet fork legs straddling drive wheel -->
+      <visual>
+        <origin xyz="0 ${(wheel_w * 0.5) + 0.014} ${-fork_drop * 0.56}" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.042 0.014 ${fork_drop + 0.006}"/>
+        </geometry>
+        <material name="aluminum"/>
+      </visual>
+      <visual>
+        <origin xyz="0 ${-((wheel_w * 0.5) + 0.014)} ${-fork_drop * 0.56}" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.042 0.014 ${fork_drop + 0.006}"/>
+        </geometry>
+        <material name="aluminum"/>
+      </visual>
+      <!-- Lower bevel-gear drive pod housing on outboard side -->
+      <visual>
+        <origin xyz="0 ${(wheel_w * 0.5) + 0.017} ${-fork_drop}" rpy="${pi_half} 0 0"/>
+        <geometry>
+          <cylinder radius="0.022" length="0.018"/>
+        </geometry>
+        <material name="anodized_black"/>
+      </visual>
+      <!-- High-visibility forward (+X) azimuth reference pointer fin -->
+      <visual>
+        <origin xyz="0.044 0 -0.008" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.028 0.016 0.015"/>
+        </geometry>
+        <material name="cyan_accent"/>
+      </visual>
+      <xacro:cylinder_inertia m="1.25" r="0.052" h="0.11" xyz="0 0 -0.025"/>
+    </link>
+
+    <!-- Joint name matches swerve_lqr_controller JointState: fl_steer, fr_steer, bl_steer, br_steer -->
+    <joint name="${prefix}_steer" type="continuous">
+      <parent link="base_link"/>
+      <child link="${prefix}_steer_link"/>
+      <origin xyz="${lx} ${ly} ${steer_z}" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit effort="35.0" velocity="25.0"/>
+      <dynamics damping="0.10" friction="0.05"/>
+    </joint>
+
+    <!-- Drive wheel rotating around Y (+rotation = rolling forward along +X) -->
+    <link name="${prefix}_wheel_link">
+      <!-- Primary contact tread cylinder -->
+      <visual>
+        <origin xyz="0 0 0" rpy="${pi_half} 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_r}" length="${wheel_w * 0.82}"/>
+        </geometry>
+        <material name="tire_rubber"/>
+      </visual>
+      <!-- Chamfered outer tire shoulder profile -->
+      <visual>
+        <origin xyz="0 0 0" rpy="${pi_half} 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_r * 0.95}" length="${wheel_w}"/>
+        </geometry>
+        <material name="tire_shoulder"/>
+      </visual>
+      <!-- Machined alloy wheel rim -->
+      <visual>
+        <origin xyz="0 0 0" rpy="${pi_half} 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_r * 0.64}" length="${wheel_w + 0.003}"/>
+        </geometry>
+        <material name="aluminum"/>
+      </visual>
+      <!-- Recessed dark inner hub dish -->
+      <visual>
+        <origin xyz="0 0 0" rpy="${pi_half} 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_r * 0.50}" length="${wheel_w + 0.005}"/>
+        </geometry>
+        <material name="anodized_black"/>
+      </visual>
+      <!-- High-contrast spokes so wheel rotation & azimuth reversals are unmistakable -->
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="${wheel_r * 1.20} ${wheel_w + 0.008} 0.012"/>
+        </geometry>
+        <material name="spoke_silver"/>
+      </visual>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.012 ${wheel_w + 0.008} ${wheel_r * 1.20}"/>
+        </geometry>
+        <material name="spoke_silver"/>
+      </visual>
+      <xacro:if value="${is_full}">
+        <visual>
+          <origin xyz="0 0 0" rpy="0 0.78539816339 0"/>
+          <geometry>
+            <box size="${wheel_r * 1.16} ${wheel_w + 0.007} 0.009"/>
+          </geometry>
+          <material name="spoke_silver"/>
+        </visual>
+      </xacro:if>
+      <!-- Cyan anodized center axle locknut -->
+      <visual>
+        <origin xyz="0 0 0" rpy="${pi_half} 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_r * 0.22}" length="${wheel_w + 0.012}"/>
+        </geometry>
+        <material name="cyan_accent"/>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0" rpy="${pi_half} 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_r}" length="${wheel_w}"/>
+        </geometry>
+      </collision>
+      <xacro:cylinder_inertia m="0.95" r="${wheel_r}" h="${wheel_w}" rpy="${pi_half} 0 0"/>
+    </link>
+
+    <!-- Joint name: fl_wheel, fr_wheel, bl_wheel, br_wheel -->
+    <joint name="${prefix}_wheel" type="continuous">
+      <parent link="${prefix}_steer_link"/>
+      <child link="${prefix}_wheel_link"/>
+      <origin xyz="0 0 ${-fork_drop}" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <limit effort="45.0" velocity="80.0"/>
+      <dynamics damping="0.05" friction="0.02"/>
+    </joint>
+
+    <gazebo reference="${prefix}_wheel_link">
+      <mu1>1.15</mu1>
+      <mu2>1.15</mu2>
+      <kp>1000000.0</kp>
+      <kd>100.0</kd>
+    </gazebo>
+
+  </xacro:macro>
+
+</robot>

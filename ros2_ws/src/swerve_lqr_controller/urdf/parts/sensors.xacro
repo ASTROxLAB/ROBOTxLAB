@@ -1,0 +1,196 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ========================================================================= -->
+  <!-- Module: urdf/parts/sensors.xacro                                          -->
+  <!-- Purpose: Optional modular perception suite:                               -->
+  <!--          - 360-deg 3D LiDAR + protective roll cage (lidar_link)           -->
+  <!--          - Front RGB-D stereo camera + REP-103 optical frames             -->
+  <!--          - Precision MEMS IMU housing (imu_link)                          -->
+  <!-- ========================================================================= -->
+
+  <!-- ==================== 360-DEG 3D LIDAR + PROTECTIVE ROLL CAGE ==================== -->
+  <xacro:if value="${has_lidar}">
+    <link name="lidar_link">
+      <!-- Riser mount pedestal -->
+      <visual>
+        <origin xyz="0 0 -0.016" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.044" length="0.032"/>
+        </geometry>
+        <material name="chassis_frame"/>
+      </visual>
+      <!-- LiDAR base collar -->
+      <visual>
+        <origin xyz="0 0 0.008" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.051" length="0.016"/>
+        </geometry>
+        <material name="aluminum"/>
+      </visual>
+      <!-- Optical laser window -->
+      <visual>
+        <origin xyz="0 0 0.032" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.049" length="0.034"/>
+        </geometry>
+        <material name="optical_glass"/>
+      </visual>
+      <!-- LiDAR top cap + cyan ring -->
+      <visual>
+        <origin xyz="0 0 0.053" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.051" length="0.009"/>
+        </geometry>
+        <material name="anodized_black"/>
+      </visual>
+      <visual>
+        <origin xyz="0 0 0.059" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.047" length="0.004"/>
+        </geometry>
+        <material name="cyan_accent"/>
+      </visual>
+      <xacro:if value="${is_full}">
+        <!-- 4 protective roll-cage standoffs & roof guard -->
+        <visual>
+          <origin xyz="0.056 0.056 0.024" rpy="0 0 0"/>
+          <geometry>
+            <cylinder radius="0.0045" length="0.104"/>
+          </geometry>
+          <material name="aluminum"/>
+        </visual>
+        <visual>
+          <origin xyz="0.056 -0.056 0.024" rpy="0 0 0"/>
+          <geometry>
+            <cylinder radius="0.0045" length="0.104"/>
+          </geometry>
+          <material name="aluminum"/>
+        </visual>
+        <visual>
+          <origin xyz="-0.056 0.056 0.024" rpy="0 0 0"/>
+          <geometry>
+            <cylinder radius="0.0045" length="0.104"/>
+          </geometry>
+          <material name="aluminum"/>
+        </visual>
+        <visual>
+          <origin xyz="-0.056 -0.056 0.024" rpy="0 0 0"/>
+          <geometry>
+            <cylinder radius="0.0045" length="0.104"/>
+          </geometry>
+          <material name="aluminum"/>
+        </visual>
+        <visual>
+          <origin xyz="0 0 0.078" rpy="0 0 0"/>
+          <geometry>
+            <box size="0.132 0.132 0.006"/>
+          </geometry>
+          <material name="chassis_dark"/>
+        </visual>
+      </xacro:if>
+      <xacro:cylinder_inertia m="0.55" r="0.052" h="0.085" xyz="0 0 0.025"/>
+    </link>
+
+    <joint name="lidar_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="lidar_link"/>
+      <origin xyz="${L * 0.19} 0 ${deck_top_z + 0.032}" rpy="0 0 0"/>
+    </joint>
+  </xacro:if>
+
+  <!-- ==================== FRONT RGB-D STEREO CAMERA + OPTICAL FRAMES ==================== -->
+  <xacro:if value="${has_camera}">
+    <link name="camera_link">
+      <!-- Mast bracket -->
+      <visual>
+        <origin xyz="-0.012 0 -0.018" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.022 0.034 0.026"/>
+        </geometry>
+        <material name="chassis_frame"/>
+      </visual>
+      <!-- Anodized stereo camera bar (RealSense D435i / ZED Mini footprint) -->
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.026 0.098 0.025"/>
+        </geometry>
+        <material name="aluminum"/>
+      </visual>
+      <!-- Front dark glass stereo faceplate -->
+      <visual>
+        <origin xyz="0.013 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.003 0.090 0.020"/>
+        </geometry>
+        <material name="optical_glass"/>
+      </visual>
+      <!-- Left & right stereo optical lenses -->
+      <visual>
+        <origin xyz="0.015 0.028 0" rpy="0 ${pi_half} 0"/>
+        <geometry>
+          <cylinder radius="0.0065" length="0.003"/>
+        </geometry>
+        <material name="cyan_accent"/>
+      </visual>
+      <visual>
+        <origin xyz="0.015 -0.028 0" rpy="0 ${pi_half} 0"/>
+        <geometry>
+          <cylinder radius="0.0065" length="0.003"/>
+        </geometry>
+        <material name="cyan_accent"/>
+      </visual>
+      <xacro:box_inertia m="0.18" x="0.028" y="0.098" z="0.025"/>
+    </link>
+
+    <joint name="camera_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="camera_link"/>
+      <origin xyz="${half_l + 0.042} 0 ${deck_top_z + 0.026}" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Standard REP-103 camera optical frames (+Z forward, +X right, +Y down) -->
+    <link name="camera_color_optical_frame"/>
+    <joint name="camera_color_optical_joint" type="fixed">
+      <parent link="camera_link"/>
+      <child link="camera_color_optical_frame"/>
+      <origin xyz="0.015 0.0 0.0" rpy="${-pi_half} 0 ${-pi_half}"/>
+    </joint>
+
+    <link name="camera_depth_optical_frame"/>
+    <joint name="camera_depth_optical_joint" type="fixed">
+      <parent link="camera_link"/>
+      <child link="camera_depth_optical_frame"/>
+      <origin xyz="0.015 0.0 0.0" rpy="${-pi_half} 0 ${-pi_half}"/>
+    </joint>
+  </xacro:if>
+
+  <!-- ==================== PRECISION MEMS IMU MODULE ==================== -->
+  <xacro:if value="${has_imu}">
+    <link name="imu_link">
+      <visual>
+        <origin xyz="0 0 0.006" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.038 0.034 0.012"/>
+        </geometry>
+        <material name="imu_blue"/>
+      </visual>
+      <visual>
+        <origin xyz="0.012 0 0.013" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.012 0.006 0.003"/>
+        </geometry>
+        <material name="cyan_accent"/>
+      </visual>
+      <xacro:box_inertia m="0.05" x="0.038" y="0.034" z="0.012"/>
+    </link>
+
+    <joint name="imu_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="imu_link"/>
+      <origin xyz="0.035 ${W * 0.14} ${deck_top_z}" rpy="0 0 0"/>
+    </joint>
+  </xacro:if>
+
+</robot>

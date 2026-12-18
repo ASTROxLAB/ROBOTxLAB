@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ========================================================================= -->
+  <!-- Module: urdf/parts/materials_inertia.xacro                                -->
+  <!-- Purpose: Analytical rigid-body inertia macros and industrial RViz2        -->
+  <!--          material color palette shared across all robot sub-assemblies.   -->
+  <!-- ========================================================================= -->
+
+  <!-- ==================== ANALYTICAL INERTIA MACROS ==================== -->
+  <xacro:macro name="box_inertia" params="m x y z xyz:='0 0 0' rpy:='0 0 0'">
+    <inertial>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <mass value="${m}"/>
+      <inertia ixx="${(m / 12.0) * (y*y + z*z)}" ixy="0.0" ixz="0.0" iyy="${(m / 12.0) * (x*x + z*z)}" iyz="0.0" izz="${(m / 12.0) * (x*x + y*y)}"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="cylinder_inertia" params="m r h xyz:='0 0 0' rpy:='0 0 0'">
+    <inertial>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <mass value="${m}"/>
+      <inertia ixx="${(m / 12.0) * (3.0*r*r + h*h)}" ixy="0.0" ixz="0.0" iyy="${(m / 12.0) * (3.0*r*r + h*h)}" iyz="0.0" izz="${0.5 * m * r * r}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- ==================== INDUSTRIAL MATERIAL PALETTE ==================== -->
+  <material name="chassis_dark">
+    <color rgba="0.070 0.105 0.175 1.0"/>
+  </material>
+  <material name="chassis_frame">
+    <color rgba="0.155 0.210 0.300 1.0"/>
+  </material>
+  <material name="anodized_black">
+    <color rgba="0.095 0.115 0.148 1.0"/>
+  </material>
+  <material name="aluminum">
+    <color rgba="0.600 0.660 0.740 1.0"/>
+  </material>
+  <material name="tire_rubber">
+    <color rgba="0.105 0.125 0.158 1.0"/>
+  </material>
+  <material name="tire_shoulder">
+    <color rgba="0.155 0.180 0.225 1.0"/>
+  </material>
+  <material name="spoke_silver">
+    <color rgba="0.850 0.895 0.955 1.0"/>
+  </material>
+  <material name="cyan_accent">
+    <color rgba="0.133 0.827 0.933 1.0"/>
+  </material>
+  <material name="emerald_led">
+    <color rgba="0.204 0.827 0.600 1.0"/>
+  </material>
+  <material name="amber_safety">
+    <color rgba="0.984 0.749 0.141 1.0"/>
+  </material>
+  <material name="tail_red">
+    <color rgba="0.957 0.247 0.369 1.0"/>
+  </material>
+  <material name="pcb_green">
+    <color rgba="0.085 0.480 0.290 1.0"/>
+  </material>
+  <material name="imu_blue">
+    <color rgba="0.145 0.390 0.920 1.0"/>
+  </material>
+  <material name="optical_glass">
+    <color rgba="0.038 0.055 0.092 1.0"/>
+  </material>
+  <material name="bumper_matte">
+    <color rgba="0.120 0.160 0.235 1.0"/>
+  </material>
+
+</robot>

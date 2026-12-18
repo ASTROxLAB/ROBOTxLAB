@@ -1,0 +1,206 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ========================================================================= -->
+  <!-- Module: urdf/parts/compute_bay.xacro                                      -->
+  <!-- Purpose: Swappable onboard edge-compute payload bay supporting NVIDIA     -->
+  <!--          Jetson Orin, Intel NUC Mini-PC, Raspberry Pi 5 + CAN-FD HAT,     -->
+  <!--          and Generic Industrial enclosure variants.                       -->
+  <!-- ========================================================================= -->
+
+  <link name="compute_link">
+    <!-- Variant A: NVIDIA Jetson Orin Nano / NX / AGX -->
+    <xacro:if value="${platform == 'jetson'}">
+      <!-- Carrier PCB & bottom shroud -->
+      <visual>
+        <origin xyz="0 0 0.008" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.130 0.115 0.016"/>
+        </geometry>
+        <material name="chassis_frame"/>
+      </visual>
+      <!-- Black anodized heatsink core -->
+      <visual>
+        <origin xyz="0 0 0.032" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.118 0.100 0.032"/>
+        </geometry>
+        <material name="anodized_black"/>
+      </visual>
+      <!-- Emerald NVIDIA Jetson accent bar -->
+      <visual>
+        <origin xyz="0.060 0 0.032" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.005 0.082 0.010"/>
+        </geometry>
+        <material name="emerald_led"/>
+      </visual>
+      <xacro:if value="${is_full}">
+        <!-- Anodized cooling fins across top of Jetson Orin heatsink -->
+        <visual>
+          <origin xyz="0 -0.032 0.051" rpy="0 0 0"/>
+          <geometry>
+            <box size="0.114 0.006 0.008"/>
+          </geometry>
+          <material name="aluminum"/>
+        </visual>
+        <visual>
+          <origin xyz="0 -0.016 0.051" rpy="0 0 0"/>
+          <geometry>
+            <box size="0.114 0.006 0.008"/>
+          </geometry>
+          <material name="aluminum"/>
+        </visual>
+        <visual>
+          <origin xyz="0 0.000 0.051" rpy="0 0 0"/>
+          <geometry>
+            <box size="0.114 0.006 0.008"/>
+          </geometry>
+          <material name="aluminum"/>
+        </visual>
+        <visual>
+          <origin xyz="0 0.016 0.051" rpy="0 0 0"/>
+          <geometry>
+            <box size="0.114 0.006 0.008"/>
+          </geometry>
+          <material name="aluminum"/>
+        </visual>
+        <visual>
+          <origin xyz="0 0.032 0.051" rpy="0 0 0"/>
+          <geometry>
+            <box size="0.114 0.006 0.008"/>
+          </geometry>
+          <material name="aluminum"/>
+        </visual>
+      </xacro:if>
+    </xacro:if>
+
+    <!-- Variant B: Intel NUC Mini-PC (x86_64) -->
+    <xacro:if value="${platform == 'nuc'}">
+      <!-- Square NUC 4x4 enclosure -->
+      <visual>
+        <origin xyz="0 0 0.025" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.117 0.112 0.048"/>
+        </geometry>
+        <material name="anodized_black"/>
+      </visual>
+      <!-- Brushed top bezel + cyan Intel NUC status LED -->
+      <visual>
+        <origin xyz="0 0 0.051" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.108 0.104 0.004"/>
+        </geometry>
+        <material name="chassis_frame"/>
+      </visual>
+      <visual>
+        <origin xyz="0.036 0 0.054" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.012" length="0.003"/>
+        </geometry>
+        <material name="cyan_accent"/>
+      </visual>
+      <!-- Front USB / Thunderbolt port strip -->
+      <visual>
+        <origin xyz="0.059 0 0.024" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.003 0.070 0.016"/>
+        </geometry>
+        <material name="aluminum"/>
+      </visual>
+      <!-- Dual rear vertical Wi-Fi 6E dipole antennas -->
+      <visual>
+        <origin xyz="-0.062 0.040 0.068" rpy="0 -0.15 0"/>
+        <geometry>
+          <cylinder radius="0.0045" length="0.095"/>
+        </geometry>
+        <material name="anodized_black"/>
+      </visual>
+      <visual>
+        <origin xyz="-0.062 -0.040 0.068" rpy="0 -0.15 0"/>
+        <geometry>
+          <cylinder radius="0.0045" length="0.095"/>
+        </geometry>
+        <material name="anodized_black"/>
+      </visual>
+    </xacro:if>
+
+    <!-- Variant C: Raspberry Pi 5 + Isolated CAN-FD HAT Stack -->
+    <xacro:if value="${platform == 'rpi'}">
+      <!-- Vibration-isolated mounting plate -->
+      <visual>
+        <origin xyz="0 0 0.004" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.096 0.068 0.008"/>
+        </geometry>
+        <material name="chassis_frame"/>
+      </visual>
+      <!-- Raspberry Pi green PCB -->
+      <visual>
+        <origin xyz="0 0 0.012" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.088 0.058 0.005"/>
+        </geometry>
+        <material name="pcb_green"/>
+      </visual>
+      <!-- Aluminum armor cooler block -->
+      <visual>
+        <origin xyz="-0.006 0 0.023" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.066 0.052 0.016"/>
+        </geometry>
+        <material name="aluminum"/>
+      </visual>
+      <!-- Front dual USB 3.0 + Gigabit Ethernet silver shields -->
+      <visual>
+        <origin xyz="0.036 0 0.022" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.018 0.050 0.016"/>
+        </geometry>
+        <material name="spoke_silver"/>
+      </visual>
+      <!-- Stacked SocketCAN / RS485 Robotics HAT -->
+      <visual>
+        <origin xyz="-0.006 0 0.035" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.066 0.056 0.006"/>
+        </geometry>
+        <material name="chassis_dark"/>
+      </visual>
+      <visual>
+        <origin xyz="-0.028 0 0.042" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.014 0.042 0.010"/>
+        </geometry>
+        <material name="emerald_led"/>
+      </visual>
+    </xacro:if>
+
+    <!-- Fallback: Generic Embedded Industrial Computer -->
+    <xacro:if value="${platform != 'jetson' and platform != 'nuc' and platform != 'rpi'}">
+      <visual>
+        <origin xyz="0 0 0.022" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.125 0.105 0.044"/>
+        </geometry>
+        <material name="chassis_frame"/>
+      </visual>
+      <visual>
+        <origin xyz="0 0 0.046" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.112 0.092 0.005"/>
+        </geometry>
+        <material name="aluminum"/>
+      </visual>
+    </xacro:if>
+
+    <xacro:box_inertia m="0.85" x="0.12" y="0.11" z="0.05" xyz="0 0 0.025"/>
+  </link>
+
+  <joint name="compute_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="compute_link"/>
+    <origin xyz="${-L * 0.04} ${-W * 0.04} ${deck_top_z}" rpy="0 0 0"/>
+  </joint>
+
+</robot>

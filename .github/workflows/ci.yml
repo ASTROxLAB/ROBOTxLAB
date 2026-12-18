@@ -1,0 +1,51 @@
+name: ROS 2 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    name: ROS 2 ${{ matrix.ros_distro }} (C++20)
+    runs-on: ubuntu-latest
+    container:
+      image: ros:${{ matrix.ros_distro }}-ros-base
+    strategy:
+      fail-fast: false
+      matrix:
+        ros_distro: [humble, jazzy]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ROS 2 package dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          apt-get update
+          rosdep update --rosdistro "${ROS_DISTRO}"
+          rosdep install --from-paths ros2_ws/src --ignore-src -y --rosdistro "${ROS_DISTRO}" \
+            --skip-keys "rviz2 rviz_default_plugins"
+
+      - name: Build swerve_lqr_controller (Release)
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "/opt/ros/${ROS_DISTRO}/setup.bash"
+          cd ros2_ws
+          colcon build --packages-select swerve_lqr_controller \
+            --cmake-args -DCMAKE_BUILD_TYPE=Release
+
+      - name: Run C++ GoogleTest suite (160 tests)
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "/opt/ros/${ROS_DISTRO}/setup.bash"
+          source ros2_ws/install/setup.bash
+          cd ros2_ws
+          colcon test --packages-select swerve_lqr_controller \
+            --event-handlers console_direct+
+          colcon test-result --verbose

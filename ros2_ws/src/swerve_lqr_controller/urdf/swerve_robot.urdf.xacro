@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="swerve_lqr_robot">
+
+  <!-- ========================================================================= -->
+  <!-- Parametric 4WIS/4WID Autonomous Swerve Robot (REP-103 / KDL-Clean)        -->
+  <!-- Supports hardware configurations for Intel NUC, Raspberry Pi & Jetson     -->
+  <!--                                                                           -->
+  <!-- Modular Sub-Assemblies in urdf/parts/:                                    -->
+  <!--   - materials_inertia.xacro : Analytical inertia macros & RViz palette    -->
+  <!--   - chassis.xacro           : base_link, frame, corner pods, deck, power  -->
+  <!--   - bumpers.xacro           : Optional perimeter bumpers + DRL/tail LEDs  -->
+  <!--   - compute_bay.xacro       : Jetson / Intel NUC / Raspberry Pi / Generic -->
+  <!--   - sensors.xacro           : 360-deg LiDAR, RGB-D stereo camera & IMU    -->
+  <!--   - swerve_pod.xacro        : Reusable coaxial steer + spoked wheel pod   -->
+  <!--   - ros2_control.xacro      : Optional ros2_control hardware interfaces   -->
+  <!-- ========================================================================= -->
+
+  <!-- ==================== GEOMETRY & MASS ARGUMENTS ==================== -->
+  <xacro:arg name="wheelbase" default="0.60"/>
+  <xacro:arg name="trackwidth" default="0.60"/>
+  <xacro:arg name="wheel_radius" default="0.08"/>
+  <xacro:arg name="wheel_width" default="0.055"/>
+  <xacro:arg name="chassis_mass" default="22.0"/>
+
+  <!-- Compute & Detail Configuration -->
+  <!-- compute_platform: jetson | nuc | rpi | generic -->
+  <xacro:arg name="compute_platform" default="jetson"/>
+  <!-- detail_level: full (Desktop/NUC/Jetson) | lite (Raspberry Pi / low-GPU) -->
+  <xacro:arg name="detail_level" default="full"/>
+
+  <!-- Modular Hardware & Sensor Toggles -->
+  <xacro:arg name="enable_bumpers" default="true"/>
+  <xacro:arg name="enable_lidar" default="true"/>
+  <xacro:arg name="enable_camera" default="true"/>
+  <xacro:arg name="enable_imu" default="true"/>
+  <xacro:arg name="use_ros2_control" default="false"/>
+
+  <!-- ==================== DERIVED SHARED PROPERTIES ==================== -->
+  <xacro:property name="L" value="$(arg wheelbase)"/>
+  <xacro:property name="W" value="$(arg trackwidth)"/>
+  <xacro:property name="half_l" value="${L * 0.5}"/>
+  <xacro:property name="half_w" value="${W * 0.5}"/>
+  <xacro:property name="wheel_r" value="$(arg wheel_radius)"/>
+  <xacro:property name="wheel_w" value="$(arg wheel_width)"/>
+  <xacro:property name="base_mass" value="$(arg chassis_mass)"/>
+  <xacro:property name="platform" value="$(arg compute_platform)"/>
+  <xacro:property name="detail" value="$(arg detail_level)"/>
+  <xacro:property name="is_full" value="${detail == 'full'}"/>
+  <xacro:property name="has_bumpers" value="$(arg enable_bumpers)"/>
+  <xacro:property name="has_lidar" value="$(arg enable_lidar)"/>
+  <xacro:property name="has_camera" value="$(arg enable_camera)"/>
+  <xacro:property name="has_imu" value="$(arg enable_imu)"/>
+  <xacro:property name="has_ros2_ctrl" value="$(arg use_ros2_control)"/>
+
+  <xacro:property name="pi_half" value="1.5707963267948966"/>
+
+  <!-- Vertical clearances from ground-level base_link (z = 0) -->
+  <xacro:property name="fork_drop" value="0.085"/>
+  <xacro:property name="steer_z" value="${wheel_r + fork_drop}"/>
+  <xacro:property name="frame_z" value="${steer_z + 0.055}"/>
+  <xacro:property name="deck_z" value="${frame_z + 0.022}"/>
+  <xacro:property name="deck_top_z" value="${deck_z + 0.011}"/>
+
+  <!-- ==================== MODULAR SUB-ASSEMBLIES ==================== -->
+  <xacro:include filename="parts/materials_inertia.xacro"/>
+  <xacro:include filename="parts/chassis.xacro"/>
+  <xacro:include filename="parts/bumpers.xacro"/>
+  <xacro:include filename="parts/compute_bay.xacro"/>
+  <xacro:include filename="parts/sensors.xacro"/>
+  <xacro:include filename="parts/swerve_pod.xacro"/>
+
+  <!-- Instantiate 4 corner modules in REP-103 order: FL, FR, BL, BR -->
+  <xacro:swerve_pod prefix="fl" lx="${half_l}" ly="${half_w}"/>
+  <xacro:swerve_pod prefix="fr" lx="${half_l}" ly="${-half_w}"/>
+  <xacro:swerve_pod prefix="bl" lx="${-half_l}" ly="${half_w}"/>
+  <xacro:swerve_pod prefix="br" lx="${-half_l}" ly="${-half_w}"/>
+
+  <xacro:include filename="parts/ros2_control.xacro"/>
+
+</robot>

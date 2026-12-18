@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ========================================================================= -->
+  <!-- Module: urdf/parts/bumpers.xacro                                          -->
+  <!-- Purpose: Optional wrap-around perimeter impact bumpers with front (+X)    -->
+  <!--          cyan DRL bar and rear (-X) ruby brake / tail light bar.          -->
+  <!-- ========================================================================= -->
+
+  <xacro:if value="${has_bumpers}">
+    <link name="bumper_link">
+      <!-- Front & rear impact beams -->
+      <visual>
+        <origin xyz="${half_l + 0.088} 0 ${frame_z - 0.008}" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.034 ${W + 0.17} 0.054"/>
+        </geometry>
+        <material name="bumper_matte"/>
+      </visual>
+      <visual>
+        <origin xyz="${-(half_l + 0.088)} 0 ${frame_z - 0.008}" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.034 ${W + 0.17} 0.054"/>
+        </geometry>
+        <material name="bumper_matte"/>
+      </visual>
+      <!-- Left & right side impact rails -->
+      <visual>
+        <origin xyz="0 ${half_w + 0.088} ${frame_z - 0.008}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${L + 0.14} 0.032 0.050"/>
+        </geometry>
+        <material name="bumper_matte"/>
+      </visual>
+      <visual>
+        <origin xyz="0 ${-(half_w + 0.088)} ${frame_z - 0.008}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${L + 0.14} 0.032 0.050"/>
+        </geometry>
+        <material name="bumper_matte"/>
+      </visual>
+      <!-- Front (+X) cyan DRL status light bar -->
+      <visual>
+        <origin xyz="${half_l + 0.106} 0 ${frame_z - 0.006}" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.008 ${W * 0.76} 0.018"/>
+        </geometry>
+        <material name="cyan_accent"/>
+      </visual>
+      <!-- Rear (-X) ruby brake / tail light bar -->
+      <visual>
+        <origin xyz="${-(half_l + 0.106)} 0 ${frame_z - 0.006}" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.008 ${W * 0.68} 0.016"/>
+        </geometry>
+        <material name="tail_red"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 ${frame_z - 0.008}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${L + 0.21} ${W + 0.21} 0.058"/>
+        </geometry>
+      </collision>
+      <xacro:box_inertia m="2.2" x="${L + 0.20}" y="${W + 0.20}" z="0.056" xyz="0 0 ${frame_z - 0.008}"/>
+    </link>
+
+    <joint name="bumper_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="bumper_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+  </xacro:if>
+
+</robot>
