@@ -4,7 +4,6 @@
 
 ### 4-Wheel Independent Swerve (4WIS/4WID) 6-State Holonomic LQR Controller, HIL Simulator & Zero-Dependency 3D Web Control Station for ROS 2
 
-[![ROS 2 CI](https://github.com/ASTROxLAB/ROBOTxLAB/actions/workflows/ci.yml/badge.svg)](https://github.com/ASTROxLAB/ROBOTxLAB/actions/workflows/ci.yml)
 [![ROS 2](https://img.shields.io/badge/ROS%202-Humble%20%7C%20Jazzy%20%7C%20Kilted%20%7C%20Lyrical-22314E?logo=ros&logoColor=white)](https://docs.ros.org/)
 [![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus&logoColor=white)](https://en.cppreference.com/w/cpp/20)
 [![Tests](https://img.shields.io/badge/Tests-160%20GoogleTests%20Passing-10b981)](ros2_ws/src/swerve_lqr_controller/test)
